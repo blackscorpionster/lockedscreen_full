@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toilet Break</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%BD%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --text: #1c1d21;
+    --text-muted: #565a63;
+    --surface: #ffffff;
+    --page: #f4f5f7;
+    --border: #dcdfe4;
+    --icon-bg: #f1f2f4;
+    --success: #155c2e;
+    --success-bg: #e3f4e8;
+    --danger: #a32121;
+    --danger-bg: #fbe6e6;
+    --shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 32px rgb(16 24 40 / 0.08);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #eceef1;
+      --text-muted: #a3a8b2;
+      --surface: #1f2126;
+      --page: #141518;
+      --border: #30333a;
+      --icon-bg: #2a2d33;
+      --success: #6fd394;
+      --success-bg: #1b3325;
+      --danger: #f08a8a;
+      --danger-bg: #3a1f1f;
+      --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--page);
+    color: var(--text);
+    font: 15px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .card {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 32px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: rise 320ms ease-out both;
+  }
+  .icon {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--icon-bg);
+    font-size: 36px;
+    line-height: 1;
+  }
+  .badge {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 3px solid var(--surface);
+    animation: pop 360ms 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .badge svg { width: 14px; height: 14px; }
+  .ok .badge { background: var(--success-bg); color: var(--success); }
+  .failed .badge { background: var(--danger-bg); color: var(--danger); }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  p { margin: 0; color: var(--text-muted); }
+  .hint {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .badge { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main class="card {{STATUS}}">
+  <div class="icon" aria-hidden="true">🚽<span class="badge">{{BADGE}}</span></div>
+  <h1>{{TITLE}}</h1>
+  <p>{{DETAIL}}</p>
+  <p class="hint">You can close this tab.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,112 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+.editor-column {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: 24px var(--page-gutter) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* On a very wide screen the full width is too far to scan, so a page's content
+   holds at 1200px, then grows as 66% of the page. The two caps meet at about
+   1820px, so resizing never jumps. */
+.charts > *,
+.connections > * {
+  width: min(100%, max(1200px, 66%));
+}
+
+/* The editor scrolls on its own, so it keeps its scrollbar at the window's edge
+   and pads its right side by the width the cap above leaves empty. Its padding
+   percentages are of the rules columns, which are as wide as the Dashboard. */
+.editor-column {
+  padding-right: calc(
+    var(--page-gutter) +
+      max(0px, min(100% - 2 * var(--page-gutter) - 1200px, 34% - 0.68 * var(--page-gutter)))
+  );
+}
+
+.rules-page {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px var(--page-gutter) 0;
+}
+
+.page-heading h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.page-intro {
+  color: var(--text-muted);
+}
+
+.rules-columns {
+  --rule-list-width: 360px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+}
+
+/* Wide enough for all three columns on one line: each scrolls on its own.
+   A wrapping container sizes its line to the tallest column, so it must not wrap here. */
+@media (min-width: 1060px) {
+  .shell {
+    height: 100vh;
+    flex-wrap: nowrap;
+  }
+
+  .shell > * {
+    overflow-y: auto;
+  }
+
+  /* The heading stays put while the list and the editor scroll on their own. */
+  .shell > .rules-page {
+    overflow: hidden;
+  }
+
+  .rules-columns {
+    flex-wrap: nowrap;
+  }
+
+  .rules-columns > * {
+    overflow-y: auto;
+  }
+
+  /* The line between the list and the editor. It lives here rather than on the
+     list, which scrolls, so it stays put; it starts level with the first card
+     and fades in and out at its ends. */
+  .rules-columns::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: calc(var(--rule-list-width) - 1px);
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      var(--border) 64px,
+      var(--border) calc(100% - 64px),
+      transparent
+    );
+    pointer-events: none;
+  }
+}

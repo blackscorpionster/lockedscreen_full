@@ -1,0 +1,45 @@
+[
+	{
+		"id": "lunch",
+		"char": "🍔",
+		"status": "Eating",
+		"delay": 0,
+		"clearAfter": {"kind": "unlock"},
+		"between": [["12:00", "13:00"]],
+		"days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+		"enabled": true
+	},
+	{
+		"id": "unavailable",
+		"char": "😴",
+		"status": "Finished for the day",
+		"delay": 0,
+		"clearAfter": {"kind": "unlock"},
+		"between": [["15:30", "07:00"]],
+		"days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+		"enabled": true
+	},
+	{
+		"id": "weekend",
+		"char": "⛺",
+		"status": "It's the weekend baby!",
+		"delay": 0,
+		"clearAfter": {"kind": "unlock"},
+		"between": [["Friday&15:00", "Monday&07:00"]],
+		"days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+		"enabled": true
+	},
+	{
+		"id": "toilet",
+		"char": "🚽",
+		"status": "Toilet break",
+		"delay": 0,
+		"clearAfter": {"kind": "unlock"},
+		"between": [
+			["07:00", "12:00"],
+			["13:00", "17:00"]
+		],
+		"days": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+		"enabled": true
+	}
+]

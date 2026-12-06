@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schema.tauri.app/config/2",
+	"productName": "toilet-break",
+	"version": "0.1.0",
+	"identifier": "com.ttg.toilet-break",
+	"build": {
+		"beforeDevCommand": "yarn dev",
+		"devUrl": "http://localhost:1420",
+		"beforeBuildCommand": "yarn build",
+		"frontendDist": "../dist"
+	},
+	"app": {
+		"windows": [
+			{
+				"title": "Locked Screen",
+				"width": 1200,
+				"height": 820,
+				"minWidth": 720,
+				"minHeight": 560
+			}
+		],
+		"security": {
+			"csp": null
+		}
+	},
+	"bundle": {
+		"active": true,
+		"targets": "all",
+		"icon": [
+			"icons/32x32.png",
+			"icons/128x128.png",
+			"icons/128x128@2x.png",
+			"icons/icon.icns",
+			"icons/icon.ico"
+		]
+	}
+}
